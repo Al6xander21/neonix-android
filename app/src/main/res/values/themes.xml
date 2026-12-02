@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Neonix" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/neonix_bg</item>
+        <item name="android:statusBarColor">@color/neonix_frame</item>
+        <item name="android:navigationBarColor">@color/neonix_frame</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <color name="neonix_bg">#FF0B0B12</color>
+    <color name="neonix_frame">#FF07070C</color>
+    <color name="ic_launcher_background">#FF0B0B18</color>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo Neonix: esagono con la "N" a fulmine, gradiente ciano → viola → magenta -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#0B0B18"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M32,4 L56,18 L56,46 L32,60 L8,46 L8,18 Z">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="64" android:endY="64">
+                <item android:offset="0" android:color="#00F0FF" />
+                <item android:offset="0.55" android:color="#7A5CFF" />
+                <item android:offset="1" android:color="#FF2BD6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M21,45 L21,19 L31,33 L33,28 L43,45 L43,19">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="64" android:endY="64">
+                <item android:offset="0" android:color="#00F0FF" />
+                <item android:offset="0.55" android:color="#7A5CFF" />
+                <item android:offset="1" android:color="#FF2BD6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

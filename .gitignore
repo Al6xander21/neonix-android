@@ -1,0 +1,22 @@
+# Build
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+release/
+
+# Firma dell'app: chiave e password restano solo su questo PC (mai su GitHub!)
+keystore/
+keystore.properties
+
+# uBlock Origin viene scaricato dallo script di build
+app/src/main/assets/extensions/ublock/
+
+# Log degli script
+scripts/*.log
+
+# IDE
+.idea/
+*.iml
