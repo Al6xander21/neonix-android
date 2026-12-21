@@ -1,10 +1,12 @@
-# Pubblica una nuova versione di Neonix Android su GitHub (repository neonix-android).
+﻿# Pubblica una nuova versione di Neonix Android su GitHub (repository neonix-android).
 # Alza la versione (1.0.0 -> 1.0.1), compila l'APK firmato, carica il codice e la release.
 # Le app installate la trovano da sole (menu ⋮ -> Aggiorna Neonix).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gradleFile = Join-Path $root 'app\build.gradle.kts'
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
+# git non è nel PATH di PowerShell su questo PC
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { $env:Path += ';' + (Join-Path $env:LOCALAPPDATA 'Programs\Git\cmd') }
 
 $text = Get-Content $gradleFile -Raw
 $old = [regex]::Match($text, 'val appVersionName = "(\d+)\.(\d+)\.(\d+)"')
