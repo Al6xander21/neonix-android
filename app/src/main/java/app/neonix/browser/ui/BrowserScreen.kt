@@ -75,6 +75,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -82,6 +83,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -170,13 +172,20 @@ private fun TopBar(activity: MainActivity, browser: Browser, ui: UiState, tab: B
     val accent = LocalAccent.current
     val focusRequester = remember { FocusRequester() }
     val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     var menu by remember { mutableStateOf(false) }
+    // Il campo appena creato segnala subito "senza cursore", prima di riceverlo: va ignorato,
+    // altrimenti la barra si richiude nell'istante in cui la tocchi.
+    var hadFocus by remember { mutableStateOf(false) }
 
     LaunchedEffect(editing) {
         if (editing) {
+            hadFocus = false
             val current = if (tab.showNewTab) "" else tab.url
             addressText = TextFieldValue(current, TextRange(0, current.length))
-            focusRequester.requestFocus()
+            withFrameNanos { } // il campo è sullo schermo
+            runCatching { focusRequester.requestFocus() }
+            keyboard?.show()
         }
     }
 
@@ -212,7 +221,7 @@ private fun TopBar(activity: MainActivity, browser: Browser, ui: UiState, tab: B
                             onEditing(false)
                             focus.clearFocus()
                         }),
-                        modifier = Modifier.weight(1f).focusRequester(focusRequester).onFocusChanged { if (!it.isFocused && editing) onEditing(false) },
+                        modifier = Modifier.weight(1f).focusRequester(focusRequester).onFocusChanged { if (it.isFocused) hadFocus = true else if (hadFocus && editing) onEditing(false) },
                         decorationBox = { inner ->
                             if (addressText.text.isEmpty()) Text("Cerca con ${engineName()} o digita un URL", color = Neo.text3, fontSize = 15.sp, maxLines = 1)
                             inner()

@@ -1,13 +1,13 @@
-import java.util.Properties
+﻿import java.util.Properties
 
 plugins {
-    id("com.android.application") // con AGP 9 il supporto Kotlin è già incluso
+    id("com.android.application") // con AGP 9 il supporto Kotlin Ã¨ giÃ  incluso
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 // Versione dell'app: la aggiorna scripts\release.ps1
-val appVersionName = "1.0.0"
-val appVersionCode = 1
+val appVersionName = "1.0.1"
+val appVersionCode = 2
 
 // Firma: chiave privata in keystore\ (non va mai su GitHub). La crea scripts\setup-build.ps1
 val keystoreProps = Properties().apply {
@@ -28,7 +28,7 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
-        // Solo telefoni a 64 bit (quasi tutti dal 2017): l'app pesa la metà.
+        // Solo telefoni a 64 bit (quasi tutti dal 2017): l'app pesa la metÃ .
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
@@ -45,7 +45,7 @@ android {
 
     buildTypes {
         release {
-            // Ottimizza e riduce il codice (GeckoView e Compose includono già le regole necessarie)
+            // Ottimizza e riduce il codice (GeckoView e Compose includono giÃ  le regole necessarie)
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (keystoreProps.isNotEmpty()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
